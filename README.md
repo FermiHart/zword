@@ -42,7 +42,7 @@ The engine ships with `zword` for the terminal and scripts, and `zword-mcp`, an 
 
 **📦 Goes where the code lives.** Zword works inside IPSWs, kernelcaches, dyld shared caches, APKs, IPAs, disk images and console packages. It keeps each piece's original coordinates, so every answer points back to the exact bytes.
 
-**🦀 One Rust binary.** No JVM, no Python and no project setup. Run it on Linux, macOS or Windows, on a laptop, in CI or in a container.
+**🦀 Self-contained Rust.** No JVM, no Python and no project setup. Run it on Linux, macOS or Windows, on a laptop, in CI or in a container.
 
 ## Benchmarks
 
@@ -58,7 +58,7 @@ Zword 0.2.2 has the highest Union score on all three sets among decompilers that
 
 We compared Zword 0.2.1 and 0.2.2 using only their stored C output. Union scores rose from 39.6% to **40.8%** on the 250-function sample, from 58.0% to **60.9%** on 34,260 eligible unoptimized functions and from 39.6% to **41.8%** on 35,173 eligible optimized functions.
 
-We ran DecBench's scorer locally on 13 December 2026 using published results for the other tools. See the [full tables and method](benchmarks/results/decbench-0.2.2/README.md).
+We ran DecBench's scorer locally on 13 December 2026 using published results for the other tools. See the [full tables and method](benchmarks/results/decbench-0.2.2/README.md), including the type-recovery column where others still lead.
 
 ### Speed: decompiling every function
 
@@ -78,7 +78,7 @@ The other open-source decompilers are slower still. Decompiling every function t
 
 - **Triage a whole target before your coffee cools.** shell32.dll has 34,000 functions. Zword decompiles all of them in 21 seconds; Ghidra takes 11 minutes. Your first look at a new firmware image, app or malware family starts with every function already readable.
 - **Answers while you're still thinking.** Zword answers its first question on a fresh binary in about a tenth of a second, with no project to create and no auto-analysis to wait for. An agent can ask hundreds of questions in the time a GUI tool spends loading.
-- **Run it anywhere, many at once.** At about 60 MB a binary, a laptop runs dozens of analyses side by side, and a standard CI runner can check every build. Ghidra needs between half a gigabyte and 3 GB for each one.
+- **Run it anywhere, many at once.** At about 60 MB a binary, a laptop runs dozens of analyses side by side, and a standard CI runner can check every build. Ghidra needs gigabytes of memory for each one: it peaked at 5.0 GiB in our eight-binary run.
 - **Diff every release, not just the big ones.** Re-decompiling a new version takes seconds, so patch diffing and regression hunting can cover every build.
 - **Lower bills at scale.** 41 times less CPU time means 41 times fewer machine-hours when you sweep thousands of samples in the cloud.
 
