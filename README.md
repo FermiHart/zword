@@ -38,7 +38,7 @@ The engine ships with `zword` for the terminal and scripts, and `zword-mcp`, an 
 
 **🔍 Answers you can trust.** Every answer says what was read directly from the file and what was inferred. Each function carries an explicit `complete` or `partial` status, and pseudocode cites the original instructions. On every gate run, more than 300 decompiled functions are recompiled and executed against the original binaries.
 
-**📖 Pseudocode people actually read.** Measured function by function against Ghidra 12.2, Zword's output wins **53 to 33**, with 18 ties. It has 35% fewer `goto`s, 78% fewer unknown values and no `DAT_` placeholder names. It names imports, strings and globals, prints recovered struct definitions, and infers `void` returns.
+**📖 Pseudocode people actually read.** Measured function by function against Ghidra 12.2, Zword's output wins **64 to 18**, with 22 ties. It has 35% fewer `goto`s, 83% fewer unknown values and no `DAT_` placeholder names. It names imports, strings and globals, prints recovered struct definitions, and infers `void` returns.
 
 **📦 Goes where the code lives.** Zword works inside IPSWs, kernelcaches, dyld shared caches, APKs, IPAs, disk images and console packages. It keeps each piece's original coordinates, so every answer points back to the exact bytes.
 
@@ -86,14 +86,14 @@ The other open-source decompilers are slower still. Decompiling every function t
 
 | | Zword | Ghidra 12.2 |
 | --- | ---: | ---: |
-| **Functions won** | **53** | 33 |
-| Ties | 18 | 18 |
+| **Functions won** | **64** | 18 |
+| Ties | 22 | 22 |
 | `goto` statements | **92** | 142 |
 | Labels | **36** | 100 |
-| Unknown values | **22** | 102 |
+| Unknown values | **17** | 102 |
 | `DAT_` placeholder names | **0** | 248 |
-| Total nesting depth | **159** | 244 |
-| Median function length (lines) | **17** | 21.5 |
+| Total nesting depth | **169** | 244 |
+| Median function length (lines) | **15** | 21.5 |
 
 **Whole-binary decompilation.** Every function, one command, timed end to end:
 
